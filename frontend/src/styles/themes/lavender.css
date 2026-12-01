@@ -1,0 +1,80 @@
+/* Lavender Mist — 薰衣草灰：现代 AI SaaS、轻科技 */
+[data-theme='lavender'] {
+  color-scheme: light;
+
+  --bg-deep: #F8F7FC;
+  --bg-base: #F8F7FC;
+  --bg-glow: rgba(169, 155, 207, .18);
+  --bg-glow-2: rgba(160, 190, 225, .16);
+
+  --surface: rgba(255, 255, 255, .94);
+  --surface-glass: rgba(255, 255, 255, .82);
+  --surface-subtle: rgba(239, 236, 247, .55);
+  --surface-hover: rgba(255, 255, 255, .98);
+  --surface-active: #DDD7EE;
+  --surface-strong: #FFFFFF;
+
+  --border: rgba(169, 155, 207, .18);
+  --border-muted: rgba(169, 155, 207, .10);
+  --border-hover: rgba(118, 102, 159, .30);
+  --border-active: rgba(118, 102, 159, .46);
+
+  --primary: #A99BCF;
+  --primary-hover: #76669F;
+  --primary-active: #5F5184;
+  --primary-soft: #DDD7EE;
+  --primary-light-3: #C5BADF;
+  --primary-light-5: #DDD7EE;
+  --primary-light-7: #EBE7F4;
+  --primary-light-8: #F3F0F8;
+  --highlight: #76669F;
+  --on-primary: #FFFFFF;
+
+  --text-primary: #302C3B;
+  --text-secondary: #898398;
+  --text-muted: #A49FB2;
+  --text-disabled: #C3BECB;
+
+  --success: #6F9B86;
+  --success-wash: #EAF3EE;
+  --success-line: rgba(111, 155, 134, .28);
+  --warning: #C9A46A;
+  --warning-wash: #FAF4E9;
+  --warning-line: rgba(201, 164, 106, .28);
+  --danger: #C48396;
+  --danger-wash: #FAEFF2;
+  --danger-line: rgba(196, 131, 150, .28);
+  --info: #7FA8C4;
+  --info-wash: #EBF3F8;
+  --info-line: rgba(127, 168, 196, .28);
+
+  /* 紫 / 蓝 / 青低饱和组合 */
+  --chart-1: #A99BCF;
+  --chart-2: #7FA8C4;
+  --chart-3: #6FA8AE;
+  --chart-4: #8E8AA8;
+  --chart-5: #B5A7C9;
+
+  --glass-blur: 16px;
+  --glass-blur-strong: 20px;
+  --overlay: rgba(48, 44, 59, .18);
+  --overlay-strong: rgba(48, 44, 59, .30);
+
+  --shadow-1: 0 1px 2px rgba(48, 44, 59, .06);
+  --shadow-2: 0 8px 24px rgba(48, 44, 59, .08);
+  --shadow-3: 0 20px 48px rgba(48, 44, 59, .12);
+  --shadow-glow: 0 0 0 1px var(--border-active), 0 8px 24px rgba(169, 155, 207, .12);
+}
+
+/* 普通 CRUD 保持中性；AI 工作台等独立入口不在 page-shell__actions 内，仍用紫色 */
+[data-theme='lavender'] .page-shell__actions .el-button--primary {
+  --el-button-text-color: #FFFFFF;
+  --el-button-bg-color: #7C7689;
+  --el-button-border-color: #7C7689;
+  --el-button-hover-text-color: #FFFFFF;
+  --el-button-hover-bg-color: #6A6478;
+  --el-button-hover-border-color: #6A6478;
+  --el-button-active-bg-color: #585367;
+  --el-button-active-border-color: #585367;
+  box-shadow: none;
+}

@@ -1,0 +1,43 @@
+/* ============================================================
+ * Aurora Glass — 玻璃效果统一封装
+ * 只在「面板级」元素使用；不对每个按钮/标签/文字滥用玻璃。
+ * 分层：普通面板 / 悬浮面板 / 选中面板 / 高层弹层
+ * ============================================================ */
+
+/* 普通内容面板：半透明 + 浅边框 + 轻模糊 */
+.glass-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+/* 悬浮面板：提高不透明度 */
+.glass-panel--hover:hover,
+.glass-raised {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+/* 选中面板：极光绿弱强调 */
+.glass-active {
+  border-color: var(--border-active);
+  background: var(--surface-active);
+}
+
+/* 高层弹层：弹窗 / 下拉 / 抽屉，深色不透明 + 强模糊 + 柔和阴影 */
+.glass-overlay {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+  box-shadow: var(--shadow-3);
+}
+
+/* 遮罩层：深色半透明背景 + 轻微模糊 */
+.glass-veil {
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}

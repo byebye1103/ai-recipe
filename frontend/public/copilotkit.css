@@ -1,0 +1,54 @@
+/* CopilotKit 主题桥接 — 跟随全局 data-theme 令牌 */
+
+[data-copilotkit] {
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-ink);
+  --background: var(--surface-strong);
+  --foreground: var(--text-primary);
+  --card: var(--surface);
+  --card-foreground: var(--text-primary);
+  --muted: var(--surface-hover);
+  --muted-foreground: var(--text-muted);
+  --border: var(--line);
+  --input: var(--surface-hover);
+  --ring: var(--accent);
+  --radius: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.a2ui-surface {
+  --a2ui-color-accent: var(--accent);
+  --a2ui-color-on-accent: var(--accent-ink);
+  --a2ui-color-surface: var(--surface-strong);
+  --a2ui-color-surface-secondary: var(--surface);
+  --a2ui-color-text-default: var(--text-primary);
+  --a2ui-color-text-secondary: var(--text-secondary);
+  --a2ui-color-border-default: var(--border);
+  --a2ui-radius-sm: 6px;
+  --a2ui-radius-md: 8px;
+  --a2ui-font-family: var(--font-sans);
+}
+
+.copilotKit,
+[class*='copilotKit'] {
+  --copilot-kit-primary-color: var(--accent);
+  --copilot-kit-contrast-color: var(--accent-ink);
+  --copilot-kit-background-color: var(--surface-strong);
+  --copilot-kit-secondary-color: var(--surface);
+  --copilot-kit-secondary-contrast-color: var(--text-primary);
+  --copilot-kit-separator-color: var(--border);
+  --copilot-kit-muted-color: var(--text-muted);
+  font-family: var(--font-sans);
+  border-radius: 8px;
+}
+
+[data-copilotkit] button,
+.copilotKit button {
+  border-radius: 8px;
+  font-family: var(--font-sans);
+}
+
+[data-copilotkit] :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

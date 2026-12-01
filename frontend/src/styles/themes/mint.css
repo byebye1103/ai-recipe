@@ -1,0 +1,66 @@
+/* Mint Green — 薄荷奶绿：清新、柔和、现代 SaaS */
+[data-theme='mint'] {
+  color-scheme: light;
+
+  --bg-deep: #F2FBF7;
+  --bg-base: #F2FBF7;
+  --bg-glow: rgba(85, 201, 154, .14);
+  --bg-glow-2: rgba(185, 235, 210, .30);
+
+  --surface: rgba(255, 255, 255, .96);
+  --surface-glass: rgba(255, 255, 255, .76);
+  --surface-subtle: #F7FCF9;
+  --surface-hover: #FFFFFF;
+  --surface-active: #E1F7EC;
+  --surface-strong: #FFFFFF;
+
+  --border: #E1EEE7;
+  --border-muted: #EDF4EF;
+  --border-hover: #C5E4D3;
+  --border-active: rgba(85, 201, 154, .55);
+
+  --primary: #55C99A;
+  --primary-hover: #35B985;
+  --primary-active: #15996B;
+  --primary-soft: #E1F7EC;
+  --primary-light-3: #8BDCB9;
+  --primary-light-5: #B9EBD2;
+  --primary-light-7: #E1F7EC;
+  --primary-light-8: #EFFAF4;
+  --highlight: #15996B;
+  --on-primary: #FFFFFF;
+
+  --text-primary: #263B32;
+  --text-secondary: #788C81;
+  --text-muted: #A1B1A8;
+  --text-disabled: #BAC7BF;
+
+  --success: #35A875;
+  --success-wash: #E7F7EF;
+  --success-line: rgba(53, 168, 117, .28);
+  --warning: #E5A847;
+  --warning-wash: #FFF5E4;
+  --warning-line: rgba(229, 168, 71, .28);
+  --danger: #E47777;
+  --danger-wash: #FFF0F0;
+  --danger-line: rgba(228, 119, 119, .28);
+  --info: #65A9D8;
+  --info-wash: #EDF6FD;
+  --info-line: rgba(101, 169, 216, .28);
+
+  --chart-1: #55C99A;
+  --chart-2: #65A9D8;
+  --chart-3: #7BD0C0;
+  --chart-4: #E5A847;
+  --chart-5: #E47777;
+
+  --glass-blur: 16px;
+  --glass-blur-strong: 20px;
+  --overlay: rgba(38, 59, 50, .16);
+  --overlay-strong: rgba(38, 59, 50, .26);
+
+  --shadow-1: 0 1px 2px rgba(38, 59, 50, .05);
+  --shadow-2: 0 8px 24px rgba(38, 59, 50, .07);
+  --shadow-3: 0 20px 48px rgba(38, 59, 50, .10);
+  --shadow-glow: 0 0 0 1px var(--border-active), 0 8px 24px rgba(85, 201, 154, .14);
+}

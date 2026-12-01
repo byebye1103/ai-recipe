@@ -1,0 +1,113 @@
+server:
+  servlet:
+    context-path: /api
+
+app:
+  upload:
+    endpoint: ${RUSTFS_ENDPOINT:http://localhost:9000}
+    region: ${RUSTFS_REGION:us-east-1}
+    access-key: ${RUSTFS_ACCESS_KEY:rustfsadmin}
+    secret-key: ${RUSTFS_SECRET_KEY:rustfsadmin}
+    bucket: ${RUSTFS_BUCKET:saas-images}
+    max-size-mb: 5
+
+# dev = 本地源码运行（起 docker-compose、上报监测）；prod = 生产部署（两者都不带）
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  application:
+    name: common
+  flyway:
+    enabled: true
+    locations:
+      - classpath:db
+    validate-on-migrate: true
+    baseline-on-migrate: true
+    clean-disabled: true
+    validate-migration-naming: true
+    baseline-description: << Flyway Baseline >>
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/saas?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${MYSQL_USERNAME:saas}
+    password: ${MYSQL_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3s
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+          max-wait: 3s
+
+mybatis-plus:
+  configuration:
+    auto-mapping-unknown-column-behavior:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+  mapper-locations:
+    - classpath*:/mapper/**/*.xml
+
+  global-config:
+    db-config:
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+    banner: true
+
+jwt:
+  prop:
+    # 开发环境示例密钥，生产环境请通过环境变量 JWT_PROP_SECRET 覆盖（长度需 >= 32 字节）
+    secret: ${JWT_PROP_SECRET:saas-dev-only-jwt-secret-key-please-change-in-prod-2026}
+    expire-minutes: ${JWT_EXPIRE_MINUTES:720}
+
+quota:
+  # 新用户注册时赠送的初始可用额度（token）
+  register-default-tokens: ${QUOTA_REGISTER_DEFAULT_TOKENS:100000}
+
+ai:
+  # 模型提供方类型：dashscope（百炼原生协议，基于 Spring AI Alibaba）/ openai（默认，OpenAI 兼容）/ anthropic（Anthropic 兼容）
+  # 决定 AiModelConfig 条件注册哪套 DashScopeApi/ChatModel 及选项工厂
+  type: ${AI_TYPE:openai}
+  model-name: ${AI_MODEL_NAME:qwen4-max}
+  # dashscope 默认走官方端点无需填写；openai/anthropic 兼容网关时填写
+  base-url: ${AI_BASE_URL:https://ws-xq3blrcq6fqosnzj.cn-beijing.maas.aliyuncs.com/compatible-mode}
+  api-key: ${AI_API_KEY:${OPENAI_API_KEY:}}
+  # 工具二次确认（HITL）：列出需要人工批准后才执行的工具编码（sys_tool.code / @Tool name）
+  # 命中工具时模型调用后先中断，网页弹窗让用户批准/拒绝；留空则关闭此功能
+  confirm:
+    tools: ${AI_CONFIRM_TOOLS:}
+  # 上下文压缩：历史消息超过触发阈值（近似估算）时自动摘要裁剪，
+  # 仅保留最近 messages-to-keep 条 + 第一条用户消息；trigger-tokens 设为 0 关闭
+  summarization:
+    trigger-tokens: ${AI_SUMMARIZATION_TRIGGER_TOKENS:24000}
+    messages-to-keep: ${AI_SUMMARIZATION_MESSAGES_TO_KEEP:12}
+    keep-first-user-message: ${AI_SUMMARIZATION_KEEP_FIRST_USER_MESSAGE:true}
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %clr(%-5level) [%thread] %cyan(%logger{36}) - %msg%n"

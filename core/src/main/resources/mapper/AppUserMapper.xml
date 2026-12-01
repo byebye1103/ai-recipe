@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.byebye0316.core.user.mapper.AppUserMapper">
+
+    <resultMap id="BaseResultMap" type="com.byebye0316.core.user.entity.AppUser">
+            <id property="id" column="id" />
+            <result property="username" column="username" />
+            <result property="passwordHash" column="password_hash" />
+            <result property="nickname" column="nickname" />
+            <result property="avatarUrl" column="avatar_url" />
+            <result property="email" column="email" />
+            <result property="phone" column="phone" />
+            <result property="status" column="status" />
+            <result property="lastLoginTime" column="last_login_time" />
+            <result property="isDeleted" column="is_deleted" />
+            <result property="gmtCreate" column="gmt_create" />
+            <result property="gmtModified" column="gmt_modified" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,username,password_hash,nickname,avatar_url,email,
+        phone,status,last_login_time,is_deleted,gmt_create,
+        gmt_modified
+    </sql>
+</mapper>

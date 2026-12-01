@@ -1,0 +1,66 @@
+/* Sage — 鼠尾草绿：高级自然、柔和克制 */
+[data-theme='sage'] {
+  color-scheme: light;
+
+  --bg-deep: #F4F7F2;
+  --bg-base: #F4F7F2;
+  --bg-glow: rgba(120, 155, 121, .16);
+  --bg-glow-2: rgba(200, 220, 200, .28);
+
+  --surface: rgba(255, 255, 255, .90);
+  --surface-glass: rgba(255, 255, 255, .82);
+  --surface-subtle: rgba(255, 255, 255, .58);
+  --surface-hover: rgba(255, 255, 255, .96);
+  --surface-active: #E5EEE2;
+  --surface-strong: #FFFFFF;
+
+  --border: rgba(120, 155, 121, .16);
+  --border-muted: rgba(120, 155, 121, .10);
+  --border-hover: rgba(120, 155, 121, .30);
+  --border-active: rgba(69, 107, 80, .46);
+
+  --primary: #789B79;
+  --primary-hover: #456B50;
+  --primary-active: #36563F;
+  --primary-soft: #E5EEE2;
+  --primary-light-3: #A8C0A8;
+  --primary-light-5: #C9D9C9;
+  --primary-light-7: #E5EEE2;
+  --primary-light-8: #F0F5EF;
+  --highlight: #456B50;
+  --on-primary: #FFFFFF;
+
+  --text-primary: #26352B;
+  --text-secondary: #77847A;
+  --text-muted: #98A49A;
+  --text-disabled: #B9C2BA;
+
+  --success: #5E9E70;
+  --success-wash: #EAF4EC;
+  --success-line: rgba(94, 158, 112, .28);
+  --warning: #C99755;
+  --warning-wash: #FBF4E8;
+  --warning-line: rgba(201, 151, 85, .28);
+  --danger: #C97C7C;
+  --danger-wash: #FBEDED;
+  --danger-line: rgba(201, 124, 124, .28);
+  --info: #7BA6B0;
+  --info-wash: #EDF4F5;
+  --info-line: rgba(123, 166, 176, .28);
+
+  --chart-1: #789B79;
+  --chart-2: #7BA6B0;
+  --chart-3: #C99755;
+  --chart-4: #5E9E70;
+  --chart-5: #B08B8B;
+
+  --glass-blur: 16px;
+  --glass-blur-strong: 20px;
+  --overlay: rgba(38, 53, 43, .20);
+  --overlay-strong: rgba(38, 53, 43, .32);
+
+  --shadow-1: 0 1px 2px rgba(38, 53, 43, .06);
+  --shadow-2: 0 8px 24px rgba(38, 53, 43, .08);
+  --shadow-3: 0 20px 48px rgba(38, 53, 43, .12);
+  --shadow-glow: 0 0 0 1px var(--border-active), 0 8px 24px rgba(120, 155, 121, .12);
+}
