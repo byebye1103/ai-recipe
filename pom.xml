@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 继承 Spring Boot parent：官方 starter / 插件版本、资源过滤等由它统一管理 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.byebye0316</groupId>
+    <artifactId>saas</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <!-- 聚合父工程：自身不编译源码，只负责依赖与插件版本统管 -->
+    <packaging>pom</packaging>
+    <name>saas</name>
+    <description>SaaS 多模块项目 - 父 POM（依赖与插件统一管理）</description>
+
+    <modules>
+        <module>common</module>
+        <module>core</module>
+        <module>business</module>
+    </modules>
+
+    <properties>
+        <!--
+            Java 基线统一为 21。spring-boot-starter-parent 依据 java.version
+            自动设置 maven.compiler.release，因此不再重复声明 source/target，
+            避免多处配置漂移（JDK 26 编译 release 21 向下兼容）。
+        -->
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- ==================== 第三方依赖版本（仅 BOM 未管理的在此锁定） ==================== -->
+        <!-- 纯 Java 库，Spring Boot 4 / Java 21 下可直接使用 -->
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <hutool.version>5.8.36</hutool.version>
+        <jjwt.version>0.12.6</jjwt.version>
+        <tika.version>3.3.1</tika.version>
+
+        <!--
+            已切换为 Boot 4 专用 Starter / Boot 4 兼容版本（2026-11 核实自 Maven Central）：
+            - MyBatis-Plus：3.5.7（boot3 starter）不兼容 Boot 4，换 boot4 starter 3.5.18；
+              分页用内置 MybatisPlusInterceptor + PaginationInnerInterceptor，故移除 PageHelper（避免双分页插件冲突）
+            - Druid：换 druid-spring-boot-4-starter 1.2.28
+            - Redisson：4.8.0 内部已用 redisson-spring-data-41（Boot 4 / Spring Data Redis 4.1）
+            - Knife4j：Boot 4 starter 在 com.baizhukui 组（Knife4j Next 线），
+              knife4j-openapi3-boot4-spring-boot-starter 5.7.7；其内部对齐 springdoc 3.0.3，
+              故 springdoc 版本同步锁定 3.0.3，避免与 Knife4j 自带的 springdoc 冲突
+        -->
+        <mybatis-plus.version>3.5.18</mybatis-plus.version>
+        <druid.version>1.2.28</druid.version>
+        <redisson.version>4.8.0</redisson.version>
+        <knife4j.version>5.7.7</knife4j.version>
+        <springdoc.version>3.0.3</springdoc.version>
+        <swagger-models.version>2.2.47</swagger-models.version>
+
+        <!-- 文件处理：Boot BOM 未管理，需显式锁定 -->
+        <poi.version>5.5.1</poi.version>
+        <pdfbox.version>3.0.7</pdfbox.version>
+        <minio.version>8.5.17</minio.version>
+        <p6spy.version>3.9.1</p6spy.version>
+        <spring.ai.alibaba>2.0.0-M1.1</spring.ai.alibaba>
+        <!-- Spring AI 核心模块版本（openai / anthropic 等），与 spring-ai-alibaba 对齐 -->
+        <spring.ai.version>2.0.0-M1</spring.ai.version>
+
+        <!-- commons-lang3 / commons-io / guava / caffeine / testcontainers 由 Boot BOM 管理，不在此声明 -->
+
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <!-- Flyway 注意：Boot 4 starter-flyway 已含 flyway-core；Flyway 12 将 MySQL 方言拆为 flyway-mysql（BOM 管理），需额外引入 -->
+            <!-- ========== 第三方依赖：版本集中在此管理，子模块引用时不要写 version ========== -->
+            <!-- ORM：Boot 4 专用 starter（3.5.13+ 才有 boot4 starter，基于 spring-boot 4.1） -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-agent-framework</artifactId>
+                <version>${spring.ai.alibaba}</version>
+            </dependency>
+
+            <!--
+                模型接入统一基于 Spring AI Alibaba + Spring AI 核心模块：
+                - dashscope：百炼 DashScope 原生协议（默认，业务实现基于其封装 API）
+                - openai / anthropic：Spring AI 核心模块，兼容 OpenAI / Anthropic 协议网关
+                不使用 *-starter 自动配置，模型相关 Bean 由 AiModelConfig 按 ai.type 条件注册
+            -->
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-dashscope</artifactId>
+                <version>${spring.ai.alibaba}</version>
+            </dependency>
+
+            <!-- 可观测：Spring AI Alibaba ARMS 观测自动配置（与 dashscope 同版本） -->
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-autoconfigure-arms-observation</artifactId>
+                <version>${spring.ai.alibaba}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-openai</artifactId>
+                <version>${spring.ai.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-anthropic</artifactId>
+                <version>${spring.ai.version}</version>
+            </dependency>
+            <!-- ARMS 观测的 toolCallingManager 依赖 ToolCallbackResolver/ToolExecutionExceptionProcessor，
+                 由该模块的 ToolCallingAutoConfiguration 自动提供（ARMS starter 未传递引入） -->
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-autoconfigure-model-tool</artifactId>
+                <version>${spring.ai.version}</version>
+            </dependency>
+            <!--
+                MyBatis-Plus 3.5.9+ 模块化：分页拦截器 PaginationInnerInterceptor 已从
+                mybatis-plus-extension 移到 mybatis-plus-jsqlparser 模块，starter 不传递引入。
+                使用 MybatisPlusInterceptor + PaginationInnerInterceptor 做分页时必须显式加此依赖。
+            -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!-- 对象映射：Lombok 与 MapStruct 的注解处理器顺序及 binding 见 build 配置 -->
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <!-- 让 MapStruct 识别 Lombok 生成的 getter/setter/builder，避免映射字段丢失 -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok-mapstruct-binding</artifactId>
+                <version>${lombok-mapstruct-binding.version}</version>
+            </dependency>
+
+            <!-- 通用工具 -->
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
+            </dependency>
+
+            <!-- JWT：impl 与 jackson 运行时使用 -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+
+            <!-- 连接池：Boot 4 专用 starter -->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid-spring-boot-4-starter</artifactId>
+                <version>${druid.version}</version>
+            </dependency>
+
+            <!--
+                API 文档：Knife4j Boot 4 starter（com.baizhukui 的 Knife4j Next 线，5.7.x）。
+                旧坐标 com.github.xiaoymin:knife4j-openapi3-jakarta-spring-boot-starter 内部锁
+                springdoc 2.3.0（Boot 3），不兼容 Boot 4，已由本 starter 取代。
+                本 starter 内部已包含 springdoc-openapi-starter-webmvc-ui 3.0.3，
+                下面单独声明 springdoc 仅用于锁定版本一致（子模块不必再单独引 Knife4j 时会用到）。
+            -->
+            <dependency>
+                <groupId>com.baizhukui</groupId>
+                <artifactId>knife4j-openapi3-boot4-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+            <!-- DTO 里用 @Schema(nullable=true) 标注可空字段，版本与 Knife4j Boot4 starter 内部一致 -->
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>${swagger-models.version}</version>
+            </dependency>
+
+            <!--
+                Redisson 分布式锁/缓存：4.8.0 内部依赖 redisson-spring-data-41，
+                适配 Boot 4 / Spring Data Redis 4.1。starter 与核心库版本保持一致。
+            -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+
+            <!--
+                Apache Tika 文档解析：core 提供检测/提取 API，parsers-standard-package
+                聚合常用解析器（PDF/Office/HTML 等），两个版本必须一致。
+                采用稳定版 3.3.1（4.0.0 仍为 alpha 预发布）。
+            -->
+            <dependency>
+                <groupId>org.apache.tika</groupId>
+                <artifactId>tika-core</artifactId>
+                <version>${tika.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tika</groupId>
+                <artifactId>tika-parsers-standard-package</artifactId>
+                <version>${tika.version}</version>
+            </dependency>
+
+            <!-- ========== 文件处理：Boot BOM 未管理，显式锁定 ========== -->
+            <!-- Apache POI：Office 文档（poi-ooxml 含 OOXML 支持，按需引入 poi 核心） -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+
+            <!-- PDFBox：PDF 解析/生成 -->
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox</artifactId>
+                <version>${pdfbox.version}</version>
+            </dependency>
+
+            <!-- MinIO 对象存储客户端 -->
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+
+            <!-- P6Spy：SQL 监控（可选，按需引入） -->
+            <dependency>
+                <groupId>p6spy</groupId>
+                <artifactId>p6spy</artifactId>
+                <version>${p6spy.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!--
+                    打包插件放在 pluginManagement：只有真正需要打成可执行 jar 的模块
+                    （business，启动类所在模块）才在自己的 pom 中声明，避免 jar 库模块找不到主类而报错。
+                -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <excludes>
+                            <exclude>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </exclude>
+                        </excludes>
+                    </configuration>
+                </plugin>
+
+                <!--
+                    镜像构建采用根目录 Dockerfile：
+                    mvn -pl business package -DskipTests && docker build -t saas-backend:x.y.z .
+                -->
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+            <!--
+                注解处理器全局继承给子模块。顺序：Lombok → lombok-mapstruct-binding → MapStruct。
+                binding 让 MapStruct 能看到 Lombok 生成的 getter/setter/builder，
+                否则 Lombok 实体映射到 DTO 时字段会丢失。
+                Java 版本由 java.version=21 驱动 parent 设置 maven.compiler.release，此处不重复声明。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

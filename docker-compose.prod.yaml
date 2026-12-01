@@ -1,0 +1,96 @@
+# 生产部署编排（服务器 /opt/saas/docker-compose.yaml 与本文件保持一致）
+# 密码等敏感项由同目录 .env 提供，勿提交真实 .env
+name: saas
+services:
+  mysql:
+    image: mysql:latest
+    container_name: saas-mysql
+    environment:
+      MYSQL_DATABASE: saas
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    command: --innodb-buffer-pool-size=128M --max-connections=80 --performance-schema=OFF
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # 仅在空数据卷首次初始化时执行，已初始化的卷不会重跑
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: saas-redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    # $$VAR 须在 shell 形式 command 中展开，exec 形式不会替换
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --maxmemory 64mb --maxmemory-policy allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: saas-rustfs
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+    volumes:
+      - rustfs_data:/data
+
+  backend:
+    image: saas-backend:1.0.1
+    container_name: saas-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      RUSTFS_ENDPOINT: http://rustfs:9000
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      JWT_PROP_SECRET: ${JWT_PROP_SECRET}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      JAVA_OPTS: -Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseSerialGC -Duser.timezone=Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    image: saas-frontend:1.0.0
+    container_name: saas-frontend
+    environment:
+      BACKEND_URL: backend:8080
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    name: saas_mysql_data
+  redis_data:
+    name: saas_redis_data
+  rustfs_data:
+    name: saas_rustfs_data

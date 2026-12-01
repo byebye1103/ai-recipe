@@ -1,0 +1,15 @@
+# prod：生产部署，依赖与网络由部署环境提供，不起 docker compose、不上报监测
+spring:
+  docker:
+    compose:
+      enabled: false
+
+knife4j:
+  enable: false
+  production: true
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

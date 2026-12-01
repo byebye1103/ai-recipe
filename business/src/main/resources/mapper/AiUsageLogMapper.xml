@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.byebye0316.business.ai.persist.mapper.AiUsageLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.byebye0316.business.ai.persist.entity.AiUsageLog">
+            <id property="id" column="id" />
+            <result property="userId" column="user_id" />
+            <result property="sessionId" column="session_id" />
+            <result property="messageId" column="message_id" />
+            <result property="configId" column="config_id" />
+            <result property="requestId" column="request_id" />
+            <result property="providerCode" column="provider_code" />
+            <result property="modelName" column="model_name" />
+            <result property="callType" column="call_type" />
+            <result property="promptTokens" column="prompt_tokens" />
+            <result property="completionTokens" column="completion_tokens" />
+            <result property="totalTokens" column="total_tokens" />
+            <result property="latencyMs" column="latency_ms" />
+            <result property="status" column="status" />
+            <result property="errorCode" column="error_code" />
+            <result property="errorMessage" column="error_message" />
+            <result property="gmtCreate" column="gmt_create" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,session_id,message_id,config_id,request_id,
+        provider_code,model_name,call_type,prompt_tokens,completion_tokens,
+        total_tokens,latency_ms,status,error_code,error_message,
+        gmt_create
+    </sql>
+</mapper>

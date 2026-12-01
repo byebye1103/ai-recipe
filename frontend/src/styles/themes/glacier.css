@@ -1,0 +1,66 @@
+/* Glacier — 冰川白蓝：专业、理性、清爽 */
+[data-theme='glacier'] {
+  color-scheme: light;
+
+  --bg-deep: #F7FBFF;
+  --bg-base: #F7FBFF;
+  --bg-glow: rgba(121, 183, 232, .16);
+  --bg-glow-2: rgba(210, 232, 250, .34);
+
+  --surface: rgba(255, 255, 255, .94);
+  --surface-glass: rgba(255, 255, 255, .84);
+  --surface-subtle: rgba(234, 244, 253, .58);
+  --surface-hover: rgba(255, 255, 255, .98);
+  --surface-active: #D2E8FA;
+  --surface-strong: #FFFFFF;
+
+  --border: rgba(57, 126, 189, .14);
+  --border-muted: rgba(57, 126, 189, .08);
+  --border-hover: rgba(57, 126, 189, .28);
+  --border-active: rgba(57, 126, 189, .42);
+
+  --primary: #79B7E8;
+  --primary-hover: #397EBD;
+  --primary-active: #2E6496;
+  --primary-soft: #D2E8FA;
+  --primary-light-3: #A8D3F0;
+  --primary-light-5: #D2E8FA;
+  --primary-light-7: #E6F2FB;
+  --primary-light-8: #F0F7FC;
+  --highlight: #397EBD;
+  --on-primary: #FFFFFF;
+
+  --text-primary: #263746;
+  --text-secondary: #8192A0;
+  --text-muted: #9BAAB6;
+  --text-disabled: #BCC8D1;
+
+  --success: #5BA88F;
+  --success-wash: #E9F5F1;
+  --success-line: rgba(91, 168, 143, .28);
+  --warning: #D2A45F;
+  --warning-wash: #FCF5E8;
+  --warning-line: rgba(210, 164, 95, .28);
+  --danger: #D17E7E;
+  --danger-wash: #FBEFEF;
+  --danger-line: rgba(209, 126, 126, .28);
+  --info: #5FB8C5;
+  --info-wash: #EAF7F9;
+  --info-line: rgba(95, 184, 197, .28);
+
+  --chart-1: #79B7E8;
+  --chart-2: #5FB8C5;
+  --chart-3: #8AA8BD;
+  --chart-4: #397EBD;
+  --chart-5: #A8C7DD;
+
+  --glass-blur: 14px;
+  --glass-blur-strong: 18px;
+  --overlay: rgba(38, 55, 70, .18);
+  --overlay-strong: rgba(38, 55, 70, .30);
+
+  --shadow-1: 0 1px 2px rgba(38, 55, 70, .06);
+  --shadow-2: 0 8px 24px rgba(38, 55, 70, .08);
+  --shadow-3: 0 20px 48px rgba(38, 55, 70, .12);
+  --shadow-glow: 0 0 0 1px var(--border-active), 0 8px 24px rgba(121, 183, 232, .12);
+}
