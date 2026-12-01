@@ -202,7 +202,7 @@ mvn spring-boot:run -pl business \
 | 分支 | 定位 | 业务内容 |
 | --- | --- | --- |
 | `main` | 底座分支 | 三模块脚手架（common / core / business），AG-UI 对话作为 `business` 的参考实现 |
-| `project/ai-recipe` | 菜谱 SaaS 分支 🚧 | 菜谱管理（receipt）、收藏（favorite）、套餐（setup），落位 `business/recipe`（**业务待完成**） |
+| `project/ai-recipe` | 菜谱 SaaS 分支 🚧 | 菜谱管理（receipt）、收藏（favorite）、菜谱步骤（setup），落位 `business/receipt`（**业务待完成**） |
 | `project/education` | 教育业务分支 🚧 | 试卷上传 AI 解析、题目结构化入库（EduPaper / EduQuestion），落位 `business/edu`（**业务待完成**） |
 
 在新分支上扩展业务的标准动作：`business` 下新增业务包（controller / service / mapper / entity），前端在 `views` 下新增页面目录，`db` 迁移脚本追加业务表，`app_menu` 插入菜单即可。
