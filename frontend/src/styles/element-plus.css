@@ -1,0 +1,574 @@
+/* ============================================================
+ * Element Plus 主题桥接 — Aurora Glass
+ * 用 EP 官方变量把内置白色主题整体导向极光绿深色玻璃。
+ * 具体组件再补充半透明背景 / 模糊 / 阴影。
+ * ============================================================ */
+:root {
+  /* 主色阶：深色主题下 light-N 用低透明度极光绿 */
+  --el-color-primary: var(--primary);
+  --el-color-primary-light-3: var(--primary-light-3);
+  --el-color-primary-light-5: var(--primary-light-5);
+  --el-color-primary-light-7: var(--primary-light-7);
+  --el-color-primary-light-8: var(--primary-light-8);
+  --el-color-primary-light-9: var(--primary-soft);
+  --el-color-primary-dark-2: var(--primary-hover);
+
+  --el-color-success: var(--success);
+  --el-color-success-light-9: var(--success-wash);
+  --el-color-warning: var(--warning);
+  --el-color-warning-light-9: var(--warning-wash);
+  --el-color-danger: var(--danger);
+  --el-color-error: var(--danger);
+  --el-color-danger-light-9: var(--danger-wash);
+  --el-color-info: var(--info);
+  --el-color-info-light-9: var(--info-wash);
+
+  /* 背景 / 填充：半透明深色 */
+  --el-bg-color: var(--surface-strong);
+  --el-bg-color-page: var(--bg-deep);
+  --el-bg-color-overlay: var(--surface-strong);
+  --el-fill-color-blank: var(--surface-strong);
+  --el-fill-color-light: var(--surface-hover);
+  --el-fill-color-lighter: var(--surface);
+  --el-fill-color: var(--surface-hover);
+  --el-fill-color-dark: var(--border-hover);
+  --el-fill-color-darker: var(--border-active);
+
+  /* 文字 */
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-muted);
+  --el-text-color-placeholder: var(--text-disabled);
+  --el-text-color-disabled: var(--text-disabled);
+
+  /* 边框 */
+  --el-border-color: var(--border);
+  --el-border-color-light: var(--border);
+  --el-border-color-lighter: var(--line-muted);
+  --el-border-color-extra-light: var(--line-muted);
+  --el-border-color-dark: var(--border-hover);
+  --el-border-color-darker: var(--border-hover);
+
+  /* 遮罩 */
+  --el-overlay-color-lighter: var(--overlay);
+  --el-overlay-color: var(--overlay-strong);
+
+  /* 形状 / 字体 / 尺寸 */
+  --el-border-radius-base: var(--radius-sm);
+  --el-border-radius-small: var(--radius-control);
+  --el-border-radius-round: var(--radius-pill);
+  --el-font-family: var(--font-sans);
+  --el-font-size-base: var(--fs-md);
+  --el-component-size: 36px;
+  --el-component-size-small: 32px;
+  --el-component-size-large: 40px;
+
+  --el-box-shadow-light: var(--shadow-1);
+  --el-box-shadow: var(--shadow-2);
+  --el-box-shadow-dark: var(--shadow-3);
+  --el-transition-duration: var(--dur-fast);
+  --el-transition-duration-fast: var(--dur-fast);
+}
+
+/* ---------- 按钮 ---------- */
+.el-button {
+  min-height: var(--control-h);
+  padding: 6px 15px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+}
+
+.el-button--small {
+  min-height: 32px;
+  padding: 4px 10px;
+}
+
+.el-button.is-link {
+  min-height: 0;
+  padding: 0;
+}
+
+/* Primary：极光绿实心 + 深森林绿文字 + 轻微绿色阴影 */
+.el-button--primary {
+  --el-button-text-color: var(--on-primary);
+  --el-button-bg-color: var(--primary);
+  --el-button-border-color: var(--primary);
+  --el-button-outline-color: var(--primary-soft);
+  --el-button-hover-text-color: var(--on-primary);
+  --el-button-hover-bg-color: var(--primary-hover);
+  --el-button-hover-border-color: var(--primary-hover);
+  --el-button-active-text-color: var(--on-primary);
+  --el-button-active-bg-color: var(--primary-active);
+  --el-button-active-border-color: var(--primary-active);
+  box-shadow: 0 2px 10px var(--primary-soft);
+}
+
+/* Secondary / 默认：玻璃背景 + 浅边框 */
+.el-button:not(.el-button--primary):not(.el-button--danger):not(.el-button--success):not(.el-button--warning):not(.el-button--info):not(.is-link):not(.is-text) {
+  --el-button-bg-color: var(--surface);
+  --el-button-border-color: var(--border-hover);
+  --el-button-text-color: var(--text-primary);
+  --el-button-hover-bg-color: var(--surface-hover);
+  --el-button-hover-border-color: var(--border-active);
+  --el-button-hover-text-color: var(--highlight);
+  --el-button-active-bg-color: var(--surface-active);
+  --el-button-active-border-color: var(--border-active);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Danger：低透明红背景，不用大面积刺眼红 */
+.el-button--danger {
+  --el-button-text-color: var(--danger);
+  --el-button-bg-color: var(--danger-wash);
+  --el-button-border-color: var(--danger-line);
+  --el-button-hover-text-color: var(--bg-deep);
+  --el-button-hover-bg-color: var(--danger);
+  --el-button-hover-border-color: var(--danger);
+  --el-button-active-bg-color: var(--danger);
+  --el-button-active-border-color: var(--danger);
+}
+
+/* Text / link 按钮 */
+.el-button.is-link,
+.el-button.is-text {
+  color: var(--text-secondary);
+}
+
+.el-button.is-link:hover,
+.el-button.is-text:hover {
+  color: var(--primary);
+}
+
+.el-button.is-link.el-button--primary {
+  color: var(--primary);
+}
+
+.el-button.is-link.el-button--danger {
+  color: var(--danger);
+}
+
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+  opacity: .5;
+}
+
+/* ---------- 输入 / 选择 / 文本域 ---------- */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-input-number .el-input__wrapper {
+  min-height: var(--control-h);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--border) inset;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--border-hover) inset;
+}
+
+/* Focus：极光绿边框 + 轻微外发光 */
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--border-active) inset, 0 0 0 3px var(--primary-soft);
+  background-color: var(--surface-hover);
+}
+
+.el-input__inner {
+  height: calc(var(--control-h) - 2px);
+  font-size: var(--fs-md);
+  color: var(--text-primary);
+}
+
+.el-input__inner::placeholder {
+  color: var(--text-disabled);
+}
+
+.el-textarea__inner {
+  min-height: 76px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--border) inset;
+  color: var(--text-primary);
+}
+
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--border-active) inset, 0 0 0 3px var(--primary-soft);
+}
+
+.el-textarea__inner::placeholder {
+  color: var(--text-disabled);
+}
+
+.el-input__prefix,
+.el-input__suffix,
+.el-input__count {
+  color: var(--text-muted);
+}
+
+/* 表单标签与校验信息 */
+.el-form-item__label {
+  color: var(--text-secondary);
+  font-size: var(--fs-md);
+  font-weight: 400;
+}
+
+.el-form-item__error {
+  color: var(--danger);
+}
+
+/* ---------- 下拉菜单 / 弹层（Teleport，需高层级深色玻璃） ---------- */
+.el-popper.is-light,
+.el-popper.is-light > .el-popper__arrow::before,
+.el-select__popper.el-popper,
+.el-dropdown-menu {
+  border: 1px solid var(--border) !important;
+  background: var(--surface-strong) !important;
+  box-shadow: var(--shadow-3);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+  color: var(--text-primary);
+}
+
+.el-popper__arrow::before {
+  border-color: var(--border) !important;
+  background: var(--surface-strong) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--text-secondary);
+}
+
+.el-select-dropdown__item:hover {
+  background: var(--surface-hover);
+}
+
+.el-select-dropdown__item.is-hovering {
+  background: var(--surface-hover);
+}
+
+.el-select-dropdown__item.is-selected {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.el-dropdown-menu__item {
+  color: var(--text-secondary);
+}
+
+.el-dropdown-menu__item:not(.is-disabled):hover {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+/* ---------- 表格：轻度玻璃容器，横向分隔线 ---------- */
+.el-table {
+  --el-table-border-color: var(--line-muted);
+  --el-table-header-bg-color: var(--surface-subtle);
+  --el-table-header-text-color: var(--text-secondary);
+  --el-table-row-hover-bg-color: var(--surface-active);
+  --el-table-text-color: var(--text-primary);
+  --el-table-current-row-bg-color: var(--surface-hover);
+  background-color: transparent;
+  font-size: var(--fs-md);
+}
+
+.el-table th.el-table__cell {
+  padding: 10px 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.el-table .el-table__cell {
+  padding: 14px 0;
+}
+
+.el-table__cell .cell {
+  line-height: 1.5;
+}
+
+.el-table--border .el-table__cell,
+.el-table--border::after,
+.el-table--border::before {
+  border-color: var(--line-muted);
+}
+
+.el-table__inner-wrapper::before {
+  background-color: var(--line-muted);
+}
+
+/* ---------- 轻量标签：低透明背景 + 语义色文字 ----------
+ * 颜色走 --el-tag-* 变量，类型类（success/danger/...）设置的变量才能生效；
+ * 若在此写死 background/color/border-color，所有 tag 都会退化成同一个中性色。 */
+.el-tag {
+  --el-tag-bg-color: var(--surface);
+  --el-tag-border-color: var(--border);
+  --el-tag-text-color: var(--text-secondary);
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--el-tag-border-color);
+  border-radius: var(--radius-control);
+  background-color: var(--el-tag-bg-color);
+  color: var(--el-tag-text-color);
+  font-size: var(--fs-sm);
+  line-height: 22px;
+}
+
+.el-tag--primary {
+  --el-tag-bg-color: var(--primary-soft);
+  --el-tag-border-color: var(--border-active);
+  --el-tag-text-color: var(--primary);
+}
+
+.el-tag--success {
+  --el-tag-bg-color: var(--success-wash);
+  --el-tag-border-color: var(--success-line);
+  --el-tag-text-color: var(--success);
+}
+
+.el-tag--warning {
+  --el-tag-bg-color: var(--warning-wash);
+  --el-tag-border-color: var(--warning-line);
+  --el-tag-text-color: var(--warning);
+}
+
+.el-tag--danger {
+  --el-tag-bg-color: var(--danger-wash);
+  --el-tag-border-color: var(--danger-line);
+  --el-tag-text-color: var(--danger);
+}
+
+.el-tag--info {
+  --el-tag-bg-color: var(--info-wash);
+  --el-tag-border-color: var(--info-line);
+  --el-tag-text-color: var(--info);
+}
+
+/* ---------- 分页：与表格统一的玻璃按钮 ---------- */
+.el-pagination {
+  --el-pagination-button-bg-color: var(--surface);
+  --el-pagination-hover-color: var(--primary);
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.el-pagination__total {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.el-pagination .btn-prev,
+.el-pagination .btn-next,
+.el-pagination .el-pager li {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 30px;
+}
+
+.el-pagination .btn-prev,
+.el-pagination .btn-next {
+  padding: 0 6px;
+}
+
+.el-pagination .el-pager li.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--bg-deep);
+  box-shadow: 0 2px 10px var(--primary-soft);
+}
+
+.el-pagination .el-pager li:hover:not(.is-active) {
+  border-color: var(--border-active);
+  color: var(--primary);
+}
+
+.el-pagination .el-select__wrapper {
+  min-width: 104px;
+  min-height: 32px;
+}
+
+/* ---------- 空状态 / 描述列表 ---------- */
+.el-empty__description p {
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+
+.el-descriptions {
+  --el-descriptions-table-border: 1px solid var(--border);
+  --el-descriptions-item-bordered-label-background: var(--surface);
+}
+
+.el-descriptions__label {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.el-descriptions__content {
+  color: var(--text-primary);
+}
+
+/* ---------- 弹窗：深色不透明玻璃 + 强模糊 + 阴影 ---------- */
+.el-dialog {
+  --el-dialog-bg-color: var(--surface-strong);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-3);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+  color: var(--text-primary);
+}
+
+.el-dialog__title {
+  color: var(--text-primary);
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  color: var(--text-muted);
+}
+
+.el-dialog__headerbtn .el-dialog__close:hover {
+  color: var(--primary);
+}
+
+.el-overlay {
+  background-color: var(--el-overlay-color-lighter);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* 高度封顶：flex 列布局，header/footer 固定，body 内部滚动 */
+.el-dialog.base-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 12vh);
+  margin: 6vh auto;
+  max-width: calc(100vw - 32px);
+}
+
+.el-dialog.base-dialog.base-dialog--sm { --el-dialog-width: 440px; }
+.el-dialog.base-dialog.base-dialog--md { --el-dialog-width: 520px; }
+.el-dialog.base-dialog.base-dialog--lg { --el-dialog-width: 680px; }
+.el-dialog.base-dialog.base-dialog--xl { --el-dialog-width: 920px; }
+
+.el-dialog.base-dialog .el-dialog__header,
+.el-dialog.base-dialog .el-dialog__footer {
+  flex: 0 0 auto;
+}
+
+.el-dialog.base-dialog .el-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 抽屉：同为高层玻璃 */
+.el-drawer {
+  --el-drawer-bg-color: var(--surface-strong);
+  background: var(--surface-strong);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+  border-left: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* ---------- 消息 / 通知 / 确认框 ---------- */
+.el-message,
+.el-notification,
+.el-message-box {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-3);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+}
+
+.el-message__content,
+.el-notification__title,
+.el-notification__content,
+.el-message-box__title,
+.el-message-box__message {
+  color: var(--text-primary);
+}
+
+/* ---------- 开关 / 复选 / 单选（未选中态玻璃化） ---------- */
+.el-switch__core,
+.el-checkbox__inner,
+.el-radio__inner {
+  border-color: var(--border-hover);
+  background-color: var(--surface);
+}
+
+/* ---------- 标签页 / 面包屑 / 分隔 ---------- */
+.el-tabs__item {
+  color: var(--text-muted);
+}
+
+.el-tabs__item.is-active {
+  color: var(--primary);
+}
+
+.el-tabs__nav-wrap::after {
+  background-color: var(--line-muted);
+}
+
+.el-breadcrumb__item:last-child .el-breadcrumb__inner,
+.el-breadcrumb__inner.is-link {
+  color: var(--text-secondary);
+}
+
+.el-breadcrumb__separator {
+  color: var(--text-disabled);
+}
+
+/* ---------- 进度 / 滑块 / 加载 ---------- */
+.el-progress-bar__outer {
+  background-color: var(--surface-hover);
+}
+
+.el-loading-mask {
+  background-color: color-mix(in srgb, var(--bg-base) 72%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ---------- 上传 ---------- */
+.el-upload--picture-card,
+.el-upload-dragger {
+  border-color: var(--border-hover);
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.el-upload--picture-card:hover,
+.el-upload-dragger:hover {
+  border-color: var(--border-active);
+  background-color: var(--surface-hover);
+  color: var(--primary);
+}
+
+/* ---------- 提示气泡 ---------- */
+.el-popover,
+.el-tooltip__popper {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}

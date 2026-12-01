@@ -1,0 +1,66 @@
+# dev：本地源码运行，docker compose 托管依赖 + 全量监测上报
+spring:
+  docker:
+    compose:
+      enabled: true
+      file:
+        - ./docker-compose-dev.yaml
+      lifecycle-management: start-only
+      start:
+        command: up
+      readiness:
+        timeout: 2m
+  # ARMS 观测：注意必须是 spring.ai.alibaba.arms 前缀，ArmsAutoConfiguration 的 @ConditionalOnProperty 按此判断
+  ai:
+    alibaba:
+      arms:
+        enabled: true
+        model:
+          capture-input: true
+          capture-output: true
+        tool:
+          enabled: true
+
+# 接口文档：仅 dev 开启（prod 公共配置不启用，且 prod profile 显式关闭）
+knife4j:
+  enable: true
+  production: false
+  setting:
+    language: zh-CN
+    enable-footer: false
+    enable-debug: true
+    enable-search: true
+    enable-open-api: true
+    enable-group: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# 可观测：OTLP 上报至 Spring AI Alibaba Admin 的 LoongCollector（4318）
+# 链路：Agent → OTLP(4318) → LoongCollector → Elasticsearch → Admin 展示
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    resource-attributes:
+      service:
+        name: ${ADMIN_SERVICE_NAME:saas-agent}
+        version: 1.0
+    tracing:
+      export:
+        # Boot 4.2 键名：management.opentelemetry.tracing.export.otlp.*
+        # （management.otlp.tracing.* 是 Boot 3 键，4.2 下 exporter 不创建、span 不导出）
+        otlp:
+          # Admin 地址：本地源码运行填 localhost，容器部署填 loongcollector 服务名
+          endpoint: ${ADMIN_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+          transport: http
+    metrics:
+      export:
+        enabled: false
+    logging:
+      export:
+        enabled: false
