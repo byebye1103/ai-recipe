@@ -1,0 +1,199 @@
+/* ============================================================
+ * 响应式适配增强 — 动态视口单位、安全区与细粒度断点
+ * 加载顺序置于所有样式之后，仅覆盖需要修正的声明。
+ * ============================================================ */
+
+/* ---------- 动态视口高度：规避移动端地址栏伸缩遮挡 ---------- */
+.shell {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.chat {
+  height: calc(100vh - var(--shell-head-h) - var(--shell-content-pad-y) * 2);
+  height: calc(100dvh - var(--shell-head-h) - var(--shell-content-pad-y) * 2);
+}
+
+.el-dialog.base-dialog {
+  max-height: calc(100vh - 12vh);
+  max-height: calc(100dvh - 12dvh);
+}
+
+/* ---------- 刘海屏安全区 ---------- */
+@media (max-width: 900px) {
+  .app-header {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+  }
+
+  .shell__content {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .chat,
+  .chat.has-context {
+    height: calc(100vh - var(--shell-head-h) - var(--shell-content-pad-y) * 2);
+    height: calc(100dvh - var(--shell-head-h) - var(--shell-content-pad-y) * 2);
+  }
+}
+
+/* ---------- 手机竖屏（≤640px） ---------- */
+@media (max-width: 640px) {
+  /* 顶栏：保留当前页标识与搜索，压缩间距 */
+  .app-header {
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .app-header__crumbs .el-breadcrumb__item:not(:last-child) {
+    display: none;
+  }
+
+  .app-header__search {
+    width: 112px;
+  }
+
+  .app-header__tools {
+    gap: var(--space-1);
+  }
+
+  .app-header__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .app-header__user {
+    padding: 2px 4px;
+  }
+
+  .shell__content {
+    padding: var(--space-3);
+  }
+
+  /* 仪表盘：统计卡两列，头部动作换行 */
+  .dash__head {
+    gap: var(--space-3);
+  }
+
+  .dash__head h2 {
+    font-size: var(--fs-xl);
+  }
+
+  .dash__head-actions {
+    flex-wrap: wrap;
+  }
+
+  .dash__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .stat-tile {
+    min-height: 84px;
+    padding: var(--space-3);
+  }
+
+  .stat-tile__value {
+    font-size: var(--fs-2xl);
+  }
+
+  /* 表单与详情：动作区可换行、便于触控 */
+  .page-shell__head {
+    gap: var(--space-3);
+  }
+
+  .page-shell__title h2 {
+    font-size: var(--fs-xl);
+  }
+
+  .form-page-shell__foot {
+    flex-wrap: wrap;
+  }
+
+  .form-page-shell__foot .el-button {
+    flex: 1;
+  }
+
+  /* 聊天：会话列表转为横向滚动，释放对话区高度 */
+  .chat__bar {
+    padding: 0 var(--space-3);
+  }
+
+  .chat__aside {
+    max-height: 88px;
+  }
+
+  .chat__aside-head {
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .chat__sessions {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    overflow-x: auto;
+  }
+
+  .session-item {
+    flex: 0 0 auto;
+    min-width: 132px;
+  }
+
+  .session-item__delete {
+    opacity: 1;
+  }
+
+  /* 分页居中并换行 */
+  .el-pagination {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .el-pagination__total {
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  /* 弹出层贴近屏幕宽度 */
+  .el-dialog.base-dialog {
+    max-width: calc(100vw - 24px);
+  }
+
+  .el-popover {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* ---------- 小屏手机（≤400px） ---------- */
+@media (max-width: 400px) {
+  .app-header__search {
+    width: 88px;
+  }
+
+  .auth__panel {
+    padding: var(--space-4);
+  }
+
+  .auth__form {
+    padding: var(--space-5);
+  }
+}
+
+/* ---------- 横屏矮屏：压缩聊天区 ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .chat {
+    min-height: 0;
+  }
+
+  .chat__aside {
+    max-height: 64px;
+  }
+}
