@@ -234,6 +234,19 @@ async function saveAssign() {
   overflow: auto;
 }
 
+/* 窄屏：弹窗内租户条在上、工具列表在下 */
+@media (max-width: 640px) {
+  .tool-assign {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tool-assign__tenants {
+    width: 100%;
+    flex-shrink: 1;
+  }
+}
+
 .tool-assign__item {
   display: flex;
   width: 100%;

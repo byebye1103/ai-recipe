@@ -227,4 +227,52 @@ function select(id: string) {
   font-size: var(--fs-sm);
   text-align: center;
 }
+
+/* 窄屏：左侧固定竖栏转为顶部横向滚动条，避免挤压右侧表格区 */
+@media (max-width: 900px) {
+  .tp {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 10px 10px 8px;
+  }
+
+  .tp__head {
+    padding: 0 2px;
+  }
+
+  .tp__search {
+    margin: 8px 0;
+  }
+
+  .tp__list {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0 0 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tp__item {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 116px;
+    padding: 8px 10px;
+  }
+
+  .tp__item.is-active::before {
+    top: auto;
+    bottom: 0;
+    left: 12%;
+    right: 12%;
+    width: auto;
+    height: 3px;
+  }
+
+  .tp__sub {
+    display: none;
+  }
+}
 </style>
