@@ -270,6 +270,14 @@ function changeTypeTag(type: number): 'success' | 'danger' | 'info' {
   min-height: 0;
 }
 
+/* 窄屏：租户条在上、表格在下，表格获得完整宽度 */
+@media (max-width: 900px) {
+  .quota-layout {
+    gap: 8px;
+    flex-direction: column;
+  }
+}
+
 .quota-empty {
   color: var(--danger);
   font-weight: 600;
